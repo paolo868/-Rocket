@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket League — фанатский портал: игра, музыка, скачивание, киберспорт</title>
+<meta name="description" content="Фанатский сайт Rocket League: история, режимы, ранги, музыка со Spotify, установка, киберспорт RLCS и FAQ.">
+<style>
+:root{--bg:#050816;--navy:#0b1230;--blue:#00b4ff;--orange:#ff8a00;--text:#d7deea;--muted:#8b97ad}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6}
+h1,h2,h3,.logo{font-family:'Orbitron','Segoe UI',system-ui,sans-serif;color:#fff;letter-spacing:.04em}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:40;background:rgba(5,8,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,180,255,.2)}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.logo{font-size:1.3rem;font-weight:900;cursor:pointer}.logo span{color:var(--orange)}
+.menu{display:flex;gap:4px}
+.menu button{background:none;border:0;color:var(--text);font:600 1rem inherit;padding:8px 12px;cursor:pointer;position:relative;transition:.2s}
+.menu button:hover,.menu button.on{color:var(--blue)}
+.menu button.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 24px;font:700 1rem inherit;cursor:pointer;transition:.25s;color:#000}
+.btn:hover{transform:translateY(-3px)}
+.b{background:var(--blue);box-shadow:0 0 22px rgba(0,180,255,.55)}.b:hover{box-shadow:0 0 36px rgba(0,180,255,.95)}
+.o{background:var(--orange);box-shadow:0 0 22px rgba(255,138,0,.55)}.o:hover{box-shadow:0 0 36px rgba(255,138,0,.95)}
+.g{background:none;border:1px solid var(--blue);color:var(--blue)}.g:hover{background:rgba(0,180,255,.12)}
+.page{display:none;animation:in .5s}.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero{min-height:85vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative;overflow:hidden;
+background:linear-gradient(rgba(5,8,22,.55),rgba(5,8,22,.75)),url(img/hero.jpg) center/cover,radial-gradient(ellipse at 20% 0,rgba(0,180,255,.3),transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(255,138,0,.25),transparent 50%),linear-gradient(#050816,#0b1230)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:50%;background-image:linear-gradient(rgba(0,180,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,.2) 1px,transparent 1px);background-size:48px 48px;transform:perspective(500px) rotateX(60deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.car{position:absolute;bottom:22%;left:-15%;font-size:3.5rem;animation:drive 6s linear infinite}
+@keyframes drive{to{left:110%}}
+.ball{position:absolute;top:20%;right:12%;font-size:4rem;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-26px)}}
+.hero div.c{position:relative;z-index:2}
+h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:900;text-shadow:0 0 30px rgba(0,180,255,.9)}h1 span{color:var(--orange)}
+.hero p{max-width:640px;margin:20px auto 30px;font-size:1.15rem}
+.hero .btn{margin:6px}
+section{max-width:1100px;margin:auto;padding:60px 16px}
+.t{text-align:center;margin-bottom:36px}
+.t h2{font-size:clamp(1.8rem,5vw,2.8rem)}
+.t i{display:block;width:90px;height:4px;margin:12px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--orange))}
+.t p{color:var(--muted);margin-top:12px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:rgba(11,18,48,.75);border:1px solid rgba(0,180,255,.22);border-radius:16px;padding:20px;transition:.3s}
+.card:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(255,138,0,.7);box-shadow:0 0 24px rgba(255,138,0,.35)}
+.num{font-family:Orbitron,sans-serif;font-size:2.8rem;font-weight:900;color:var(--orange);text-align:center}
+.card .ph{position:relative;overflow:hidden;height:90px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;margin-bottom:12px;background:linear-gradient(135deg,rgba(0,180,255,.3),rgba(255,138,0,.3))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card small{color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
+.tabs button{border:1px solid rgba(0,180,255,.4);background:none;color:var(--text);padding:8px 18px;border-radius:99px;font:700 .9rem inherit;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--blue);color:#000;box-shadow:0 0 18px rgba(0,180,255,.6)}
+.tabs.or button{border-color:rgba(255,138,0,.4)}.tabs.or button.on{background:var(--orange);box-shadow:0 0 18px rgba(255,138,0,.6)}
+.panel{background:rgba(11,18,48,.75);border:1px solid rgba(0,180,255,.3);border-radius:16px;padding:24px;font-size:1.05rem;animation:in .35s}
+.panel p+p{margin-top:12px}
+h3.s{margin:56px 0 18px;font-size:1.5rem}
+.cat{color:var(--orange);margin:30px 0 14px;font-size:1.2rem}
+.track{display:flex;align-items:center;gap:14px}
+.track .ph{width:60px;height:60px;margin:0;font-size:1.6rem;flex-shrink:0}
+.track div.i{flex:1;min-width:0}.track b{display:block;color:#fff}
+.track .btn{padding:8px 14px;font-size:.85rem}
+ol.steps{list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:flex;gap:12px}
+ol.steps li::before{content:counter(s)".";font-family:Orbitron,sans-serif;color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+ul.l{padding-left:20px;display:grid;gap:8px;margin-top:12px}
+.link{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.link p{color:var(--muted);font-size:.9rem}
+.faq{border:1px solid rgba(0,180,255,.22);border-radius:12px;background:rgba(11,18,48,.75);margin-bottom:10px;overflow:hidden}
+.faq button{width:100%;display:flex;justify-content:space-between;background:none;border:0;color:#fff;font:700 1rem inherit;padding:16px;text-align:left;cursor:pointer}
+.faq p{max-height:0;overflow:hidden;padding:0 16px;color:var(--text);transition:.35s}
+.faq.on p{max-height:200px;padding:0 16px 16px}
+footer{border-top:1px solid rgba(0,180,255,.2);background:rgba(0,0,0,.4);text-align:center;padding:36px 16px;color:var(--muted);font-size:.9rem}
+footer .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-bottom:12px}
+footer a:hover{color:var(--orange)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);opacity:0;background:var(--blue);color:#000;font-weight:700;padding:12px 22px;border-radius:12px;box-shadow:0 0 22px rgba(0,180,255,.6);transition:.35s;z-index:60}
+#toast.on{transform:translate(-50%,0);opacity:1}
+#up{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:0;background:var(--orange);color:#000;font-size:1.4rem;font-weight:900;cursor:pointer;box-shadow:0 0 20px rgba(255,138,0,.6);opacity:0;pointer-events:none;transition:.3s;z-index:50}
+#up.on{opacity:1;pointer-events:auto}
+@media(max-width:760px){.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid rgba(0,180,255,.2)}.menu.open{display:flex}.menu button{text-align:left;padding:14px 24px}.burger{display:block}.track{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="logo" onclick="go('home')">RL<span>FAN</span></div>
+<div class="menu" id="menu"></div>
+<button class="burger" aria-label="Меню" onclick="menu.classList.toggle('open')">☰</button>
+</nav></header>
+<main>
+<div class="page" id="home">
+<div class="hero"><div class="floor"></div><div class="car">🚗💨</div><div class="ball">⚽</div>
+<div class="c"><h1>ROCKET <span>LEAGUE</span></h1>
+<p>Футбол на скоростных ракетных автомобилях. Прыгай, лети, забивай голы и побеждай вместе с командой.</p>
+<button class="btn b" onclick="go('game')">Узнать больше</button>
+<button class="btn o" onclick="go('download')">Скачать игру</button></div></div>
+<section><div class="t"><h2>Интересные факты</h2><i></i></div><div class="grid" id="facts"></div></section>
+</div>
+<div class="page" id="game"><section>
+<div class="t"><h2>Об игре</h2><i></i><p>Всё, что нужно знать о Rocket League.</p></div>
+<div class="tabs" id="gtabs"></div><div class="panel" id="gpanel"></div>
+<h3 class="s">Галерея автомобилей</h3><div class="grid" id="cars"></div>
+<h3 class="s">Галерея арен</h3><div class="grid" id="arenas"></div>
+</section></div>
+<div class="page" id="music"><section>
+<div class="t"><h2>ROCKET LEAGUE MUSIC</h2><i></i><p>Подборки для атмосферы матча. Прослушивание — через официальный Spotify.</p></div>
+<div style="text-align:center"><a class="btn b" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/search/Rocket%20League" onclick="toast('Открываем Spotify…')">🎧 OPEN SPOTIFY</a></div>
+<div id="mus"></div>
+</section></div>
+<div class="page" id="download"><section style="max-width:900px">
+<div class="t"><h2>DOWNLOAD ROCKET LEAGUE</h2><i></i></div>
+<div class="tabs or" id="dtabs"></div><div class="panel"><ol class="steps" id="dsteps"></ol></div>
+<div class="row">
+<a class="btn o" target="_blank" rel="noopener noreferrer" href="https://store.epicgames.com/" onclick="toast('Epic Games Store')">DOWNLOAD ON EPIC GAMES</a>
+<a class="btn b" target="_blank" rel="noopener noreferrer" href="https://www.epicgames.com/">OFFICIAL EPIC GAMES WEBSITE</a>
+<a class="btn g" target="_blank" rel="noopener noreferrer" href="https://www.rocketleague.com/">ROCKET LEAGUE SUPPORT</a></div>
+<div class="card" style="margin-top:40px"><h3>Игра недоступна в вашем регионе?</h3><ul class="l">
+<li>Доступность игр зависит от региона аккаунта, правил издателя, платёжных систем и местных законов.</li>
+<li>Проверьте страницу игры в Epic Games Store: если кнопки «Получить» нет, игра в вашем регионе недоступна.</li>
+<li>Регион аккаунта задаётся при регистрации и в настройках; он может влиять на цены, магазин и доступность.</li>
+<li><b>VPN и региональные аккаунты:</b> VPN сам по себе не гарантирует ни регистрацию, ни загрузку, а смена IP не решает проблему автоматически.</li>
+<li>Нельзя указывать ложные личные и платёжные данные. Соблюдайте пользовательское соглашение Epic Games и правила платформы.</li>
+<li>Если есть сомнения, напишите в поддержку Epic Games / Rocket League.</li></ul></div>
+</section></div>
+<div class="page" id="community"><section>
+<div class="t"><h2>Rocket League Community</h2><i></i></div><div class="grid" id="comm"></div>
+<h3 class="s">FAQ</h3><div id="faq"></div>
+</section></div>
+<div class="page" id="links"><section style="max-width:800px">
+<div class="t"><h2>OFFICIAL LINKS</h2><i></i></div><div id="lk"></div>
+</section></div>
+</main>
+<footer><div class="soc">
+<a target="_blank" rel="noopener noreferrer" href="https://www.rocketleague.com/">Rocket League</a>
+<a target="_blank" rel="noopener noreferrer" href="https://x.com/RocketLeague">X / Twitter</a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@RocketLeague">YouTube</a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.twitch.tv/rocketleague">Twitch</a></div>
+Неофициальный фанатский сайт. Rocket League® принадлежит Psyonix / Epic Games.</footer>
+<div id="toast"></div><button id="up" aria-label="Наверх" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+const $=id=>document.getElementById(id);
+const SP=q=>'https://open.spotify.com/search/'+encodeURIComponent(q);
+const NAV=[['home','Главная'],['game','Об игре'],['music','Music'],['download','Скачать'],['community','Community'],['links','Links']];
+const FACTS=[[2015,'год релиза Rocket League (7 июля)'],[3,'игрока в команде в основном режиме 3v3'],[5,'минут длится стандартный матч'],[2020,'год, когда игра стала бесплатной']];
+const TABS={
+'История':['Rocket League разработала студия Psyonix. Игра вышла 7 июля 2015 года на PC и PlayStation 4 и стала продолжением «Supersonic Acrobatic Rocket-Powered Battle-Cars» (2008).','В 2019 году Psyonix приобрела Epic Games, а с 23 сентября 2020 года Rocket League распространяется бесплатно (free-to-play).'],
+'Механика':['Это футбол на ракетных автомобилях: две команды бьют по большому мячу и стараются забить гол. Машины умеют ускоряться (boost), прыгать, делать рывки в воздухе (flip) и летать.','Матч идёт 5 минут. При ничьей назначается овертайм — до первого гола.'],
+'Режимы':['Soccar (1v1, 2v2, 3v3), Hoops (баскетбол), Rumble (способности-«бонусы»), Dropshot (разрушаемый пол), Snow Day (хоккей с шайбой), а также турниры и сезонные события.','Есть и мобильная версия — Rocket League Sideswipe (2D-формат коротких матчей).'],
+'Ранги':['Bronze → Silver → Gold → Platinum → Diamond → Champion → Grand Champion → Supersonic Legend. В каждом ранге есть дивизионы.','Рейтинг (MMR) растёт за победы и падает за поражения; система подбирает соперников близкого уровня.'],
+'Предметы':['Кузова (Octane, Dominus, Breakout, Fennec и другие), декали, колёса, взрывы голов (Goal Explosions), следы ускорения (Boost Trails), антенны и топперы — это косметика и она не влияет на геймплей.','Rocket Pass — сезонный пропуск с наградами за уровни. Трейды между игроками убрали 5 декабря 2023 года: предметы теперь покупают в магазине.'],
+'Киберспорт':['Главная лига — RLCS (Rocket League Championship Series) с региональными этапами и чемпионатом мира. Играют команды 3v3.','Rocket League — одна из самых зрелищных киберспортивных дисциплин благодаря воздушным ударам и командной игре.']};
+const CARS=[['Octane','Универсальный фаворит'],['Dominus','Длинный и плоский кузов'],['Breakout','Тяжёлый «пикап»'],['Fennec','Компактный и точный'],['Merc','Крупный хитбокс'],['Batmobile','Знаменитый DLC-кузов']];
+const ARENAS=[['DFH Stadium','Классическая арена'],['Mannfield','Яркий городской стадион'],['Champions Field','Арена чемпионов'],['Neo Tokyo','Неоновый киберпанк'],['Utopia Coliseum','Колизей будущего'],['Wasteland','Пустошь']];
+const MUSIC={'Original Rocket League Soundtrack':[['Rocket League Official Soundtrack','Psyonix / разные артисты'],['Original Score','Mike Ault']],
+'Rocket League Anthems':[['Rocket League X Monstercat','Monstercat'],['Rocket League Season Music','Разные исполнители']],
+'Best Gaming Music':[['Gaming Electronic Mix','Hyper Potions'],['Synthwave Racing','Dance With The Dead']],
+'Community Favorites':[['Rocket League Community Playlist','Spotify'],['Drum & Bass для матчей','Noisia']]};
+const GUIDES={'Windows (Epic)':['Создайте аккаунт Epic Games на epicgames.com.','Установите Epic Games Launcher.','Найдите Rocket League в магазине и нажмите «Получить».','Установите игру из библиотеки и войдите в аккаунт.'],
+'PlayStation':['Откройте PlayStation Store.','Найдите Rocket League и нажмите «Загрузить».','Для онлайн-режимов может понадобиться Epic-аккаунт (привязывается при первом запуске).'],
+'Xbox':['Откройте Microsoft Store на консоли.','Найдите Rocket League и установите.','Привяжите аккаунт Epic Games при первом запуске.'],
+'Nintendo Switch':['Откройте Nintendo eShop.','Найдите Rocket League и скачайте.','Привяжите аккаунт Epic Games для кросс-платформенной игры.']};
+const COMM=[['RLCS','Официальный чемпионат: региональные этапы и мировой финал.'],['Команды и игроки','Топ-команды меняются каждый сезон — следите за составами на официальной странице киберспорта.'],['Советы новичкам','Начните с тренировок и свободной игры, настройте камеру и управление, играйте 2v2 и 3v3.'],['Механики','Учитесь: контроль мяча, воздушный удар, быстрый флип, управление бустом.'],['Ресурсы','Тренировочные паки, видео-разборы и мастерские карты помогут прокачать навыки.']];
+const FAQ=[['Rocket League бесплатная?','Да, с 23 сентября 2020 года игра бесплатная, оплачиваются только косметические предметы и Rocket Pass.'],['Можно ли играть с друзьями на других платформах?','Да, поддерживается кросс-платформенная игра и общий аккаунт Epic Games.'],['Влияют ли предметы на игру?','Нет, всё косметическое (у разных кузовов хитбокс слегка отличается).'],['Работает ли трейд?','Нет, обмен предметами между игроками отключён с 5 декабря 2023 года.']];
+const LINKS=[['Rocket League','https://www.rocketleague.com/','Официальный сайт игры: новости, сезоны, поддержка.'],['Epic Games Store','https://store.epicgames.com/','Магазин, где можно скачать Rocket League.'],['Epic Games','https://www.epicgames.com/','Официальный сайт компании Epic Games.'],['Psyonix','https://www.psyonix.com/','Студия-разработчик Rocket League.'],['Spotify','https://open.spotify.com/','Музыка и плейлисты в браузере.']];
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id===p));
+document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+$('menu').classList.remove('open');scrollTo({top:0});if(p==='home')count()}
+function tabs(el,keys,fn){el.innerHTML=keys.map((k,i)=>`<button class="${i?'':'on'}">${k}</button>`).join('');
+[...el.children].forEach(b=>b.onclick=()=>{[...el.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.textContent)});fn(keys[0])}
+function count(){document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,s=performance.now();
+(function f(t){const k=Math.min((t-s)/1600,1);e.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})(s)})}
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const gal=(arr,ico,dir)=>arr.map(([n,d])=>`<div class="card"><div class="ph">${ico}<img src="img/${dir}/${slug(n)}.jpg" alt="${n}" loading="lazy" onerror="this.remove()"></div><b style="color:#fff">${n}</b><br><small>${d}</small></div>`).join('');
+
+$('menu').innerHTML=NAV.map(([k,l])=>`<button data-p="${k}" onclick="go('${k}')">${l}</button>`).join('');
+$('facts').innerHTML=FACTS.map(([n,t])=>`<div class="card"><div class="num" data-n="${n}">0</div><p style="text-align:center">${t}</p></div>`).join('');
+tabs($('gtabs'),Object.keys(TABS),k=>{$('gpanel').innerHTML=TABS[k].map(p=>`<p>${p}</p>`).join('')});
+$('cars').innerHTML=gal(CARS,'🏎️','cars');$('arenas').innerHTML=gal(ARENAS,'🏟️','arenas');
+$('mus').innerHTML=Object.entries(MUSIC).map(([c,it])=>`<h3 class="cat">${c}</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${it.map(([t,a])=>`<div class="card track"><div class="ph">🎵</div><div class="i"><b>${t}</b><small>${a}</small></div><a class="btn g" target="_blank" rel="noopener noreferrer" href="${SP(t+' '+a)}">▶ Слушать</a></div>`).join('')}</div>`).join('');
+tabs($('dtabs'),Object.keys(GUIDES),k=>{$('dsteps').innerHTML=GUIDES[k].map(s=>`<li>${s}</li>`).join('')});
+$('comm').innerHTML=COMM.map(([t,d])=>`<div class="card"><h3 style="color:var(--blue);font-size:1.1rem">${t}</h3><p style="margin-top:8px">${d}</p></div>`).join('');
+$('faq').innerHTML=FAQ.map(([q,a])=>`<div class="faq"><button>${q}<span>+</span></button><p>${a}</p></div>`).join('');
+document.querySelectorAll('.faq button').forEach(b=>b.onclick=()=>{const f=b.parentNode,on=f.classList.toggle('on');b.lastChild.textContent=on?'−':'+'});
+$('lk').innerHTML=LINKS.map(([n,u,d])=>`<div class="card link"><div><b style="color:#fff">${n}</b><p>${d}</p></div><a class="btn b" target="_blank" rel="noopener noreferrer" href="${u}" onclick="toast('Открываем: ${n}')">🔗 Открыть</a></div>`).join('');
+addEventListener('scroll',()=>$('up').classList.toggle('on',scrollY>400));
+go('home');
+</script>
+</body>
+</html>
